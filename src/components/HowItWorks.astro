@@ -1,40 +1,120 @@
 ---
-const steps = [
-  { title: "Describe tu necesidad", text: "Cuéntanos al WhatsApp" },
-  { title: "Atendemos tus requerimientos", text: "Siempre a tu disposición 24/7" },
-  { title: "Personal técnico", text: "Asignamos al mejor" },
+const flows = [
+  {
+    id: "b2b",
+    tab: "Para tiendas aliadas (B2B)",
+    steps: [
+      {
+        title: "Tu tienda registra la venta",
+        text: "Al vender un mueble, línea blanca o aire acondicionado, la solicitud entra directo a IZA y al panel CRM/FSM.",
+      },
+      {
+        title: "IZA coordina y asigna",
+        text: "Confirma el horario con tu comprador, programa el camión y asigna al técnico certificado por rubro.",
+      },
+      {
+        title: "Entrega, instalación y seguimiento",
+        text: "Instalamos con garantía unificada y activamos el plan preventivo para fidelizar a tu cliente.",
+      },
+    ],
+  },
+  {
+    id: "hogar",
+    tab: "Para clientes del hogar",
+    steps: [
+      { title: "Describe tu necesidad", text: "Escríbele a IZA por WhatsApp: texto, nota de voz o foto." },
+      { title: "Recibe tu cotización", text: "Te respondemos 24/7 con precio y horario disponible." },
+      { title: "Técnico en tu casa", text: "Asignamos al especialista verificado para tu servicio." },
+    ],
+  },
 ];
 ---
 
-<section id="how" class="bg-surface py-20 lg:py-28">
+<section id="how" class="py-20 lg:py-28">
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <div class="max-w-3xl" data-reveal>
-      <h2 class="section-title">
-        ¿Cómo funciona <span class="text-action">Contactiza</span>?
-      </h2>
-      <p class="mt-5 text-lg/8 text-muted">
-        Pide cualquier servicio que necesites en <span class="font-bold text-action-dark">3 pasos</span>
+      <h2 class="eyebrow">¿Cómo funciona?</h2>
+      <p class="section-title mt-3">
+        Operación simple en <span class="text-action">3 pasos</span>, impulsada por IZA
       </p>
     </div>
-    <ol class="relative mt-12 grid gap-10 lg:mt-16 lg:grid-cols-3 lg:gap-8" data-reveal>
-      <li
-        role="presentation"
-        class="step-line absolute top-6 bottom-6 left-6 w-0.5 -translate-x-1/2 bg-action lg:right-[calc((100%-4rem)/3-1.5rem)]lg:bottom-auto lg:h-0.5 lg:w-auto lg:translate-x-0"
-      >
-      </li>
+
+    <div
+      role="tablist"
+      aria-label="Tipo de cliente"
+      class="mt-8 inline-flex flex-wrap gap-1 rounded-full border border-line bg-surface p-1"
+      data-reveal
+    >
       {
-        steps.map(({ title, text }, index) => (
-          <li class="relative flex items-start gap-5 lg:flex-col">
-            <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-navy text-lg font-bold text-white ring-8 ring-surface">
-              {index + 1}
-            </span>
-            <div>
-              <h3 class="text-xl font-bold tracking-tight">{title}</h3>
-              <p class="mt-1.5 text-base text-muted">{text}</p>
-            </div>
-          </li>
+        flows.map(({ id, tab }, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${id}`}
+            aria-controls={`panel-${id}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? 0 : -1}
+            class="how-tab rounded-full px-4 py-2 text-sm font-semibold text-muted transition-colors aria-selected:bg-navy aria-selected:text-white"
+          >
+            {tab}
+          </button>
         ))
       }
-    </ol>
+    </div>
+
+    {
+      flows.map(({ id, steps }, index) => (
+        <ol
+          role="tabpanel"
+          id={`panel-${id}`}
+          aria-labelledby={`tab-${id}`}
+          hidden={index !== 0}
+          class="relative mt-12 grid gap-10 lg:grid-cols-3 lg:gap-8"
+          data-reveal
+        >
+          <li
+            role="presentation"
+            class="step-line absolute top-6 bottom-6 left-6 w-0.5 -translate-x-1/2 bg-action lg:right-[calc((100%-4rem)/3-1.5rem)] lg:bottom-auto lg:h-0.5 lg:w-auto lg:translate-x-0"
+          />
+          {steps.map(({ title, text }, step) => (
+            <li class="relative flex items-start gap-5 lg:flex-col">
+              <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-navy text-lg font-bold text-white ring-8 ring-white">
+                {step + 1}
+              </span>
+              <div>
+                <h3 class="text-xl font-bold tracking-tight">{title}</h3>
+                <p class="mt-1.5 text-base/7 text-muted">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ))
+    }
   </div>
 </section>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".how-tab"));
+
+  const select = (tab: HTMLButtonElement) => {
+    for (const other of tabs) {
+      const selected = other === tab;
+      other.setAttribute("aria-selected", String(selected));
+      other.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(other.getAttribute("aria-controls")!)!;
+      panel.hidden = !selected;
+      if (selected) panel.classList.add("is-in");
+    }
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (event: KeyboardEvent) => {
+      const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!step) return;
+      const next = tabs[(index + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+</script>

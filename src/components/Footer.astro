@@ -1,26 +1,55 @@
 ---
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import { PHONE_DISPLAY, waLink } from "../lib/whatsapp";
+
 const links = [
-  { href: "#home", label: "Inicio" },
-  { href: "#service", label: "Servicios" },
+  { href: "#soluciones", label: "Soluciones B2B" },
+  { href: "#tecnologia", label: "Tecnología IZA IA + CRM + FSM" },
+  { href: "#hogar", label: "Servicios para el hogar" },
   { href: "#how", label: "Cómo funciona" },
-  { href: "#social", label: "Sobre nosotros" },
+  { href: "#contacto", label: "Solicitar demo" },
 ];
 ---
 
 <footer class="border-t border-line">
-  <div class="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 pt-10 pb-24 lg:flex-row lg:justify-between lg:px-8">
-    <img class="h-6 w-auto" src="/contactiza.png" alt="Contactiza" width="393" height="57" loading="lazy" />
-    <nav class="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm font-medium" aria-label="Pie de página">
-      {
-        links.map(({ href, label }) => (
-          <a href={href} class="text-muted transition-colors hover:text-navy">
-            {label}
-          </a>
-        ))
-      }
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 pt-14 pb-24 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
+    <div>
+      <img class="h-6 w-auto" src="/contactiza.png" alt="Contactiza" width="393" height="57" loading="lazy" />
+      <p class="mt-4 max-w-sm text-sm/6 text-muted">
+        Aliado de outsourcing para tiendas del hogar y mueblerías: última milla,
+        instalación guante blanco, mantenimiento programado y plataforma IZA IA +
+        CRM + FSM.
+      </p>
+    </div>
+    <nav aria-label="Pie de página">
+      <p class="text-xs font-bold tracking-wide uppercase">Navegación</p>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {
+          links.map(({ href, label }) => (
+            <li>
+              <a href={href} class="text-muted transition-colors hover:text-navy">{label}</a>
+            </li>
+          ))
+        }
+      </ul>
     </nav>
-    <p class="text-center text-sm text-muted">
-      &copy; {new Date().getFullYear()} Contactiza, Inc. Todos los derechos reservados.
+    <div>
+      <p class="text-xs font-bold tracking-wide uppercase">Contacto directo</p>
+      <a
+        href={waLink("Hola, quiero información de Contactiza")}
+        target="_blank"
+        rel="noopener"
+        class="mt-4 inline-flex items-center gap-2 text-sm font-bold"
+      >
+        <WhatsAppIcon class="size-4 text-[#0b7a3b]" />
+        {PHONE_DISPLAY}
+      </a>
+      <p class="mt-2 text-sm/6 text-muted">
+        Atención 24/7 con IZA para tiendas aliadas y clientes del hogar.
+      </p>
+    </div>
+    <p class="border-t border-line pt-6 text-sm text-muted lg:col-span-3">
+      &copy; {new Date().getFullYear()} Contactiza. Todos los derechos reservados.
     </p>
   </div>
 </footer>

@@ -1,8 +1,8 @@
 ---
-const services = ["Plomería", "Electricidad", "Muebles", "Pintura y más"];
+const modules = ["Órdenes", "Transporte", "Técnicos", "Activos"];
 ---
 
-<!-- Ilustración del flujo por WhatsApp: decorativa, no es una conversación real. -->
+<!-- Ilustración del flujo de IZA por WhatsApp: decorativa, no es una conversación real. -->
 <div
   class="relative isolate overflow-hidden rounded-[2rem] bg-navy p-5 sm:p-8"
   aria-hidden="true"
@@ -12,32 +12,32 @@ const services = ["Plomería", "Electricidad", "Muebles", "Pintura y más"];
 
   <div class="mx-auto max-w-sm rounded-3xl bg-white p-4 shadow-2xl shadow-black/30">
     <div class="flex items-center gap-3 border-b border-line pb-3">
-      <img class="size-9" src="/favicon.svg" alt="" width="36" height="36" />
+      <span class="flex size-9 items-center justify-center rounded-full bg-navy text-sm font-bold text-white">IZA</span>
       <div>
-        <p class="text-sm font-bold">Contactiza</p>
+        <p class="text-sm font-bold">IZA · Asistente de Contactiza</p>
         <p class="flex items-center gap-1.5 text-xs text-muted">
           <span class="status-dot size-1.5 rounded-full bg-whatsapp"></span>
-          Disponible 24/7
+          Sincronizada con CRM + FSM
         </p>
       </div>
     </div>
 
     <div class="flex flex-col gap-2.5 pt-4">
       <p class="chat-bubble chat-bubble--user chat-step chat-step--1">
-        Hola, quiero reparar un daño
+        Vendimos un comedor de 6 puestos y un aire inverter. ¿Entregan e instalan?
       </p>
       <div class="chat-slot">
         <p class="chat-bubble chat-bubble--agent chat-step chat-step--2 justify-self-start">
-          ¡Hola! Cuéntanos qué necesitas.
+          ¡Claro! Ya tengo los datos del cliente. Asigno camión y técnico de armado + A/C.
         </p>
         <div class="chat-typing chat-typing--1"><i></i><i></i><i></i></div>
       </div>
       <p class="chat-bubble chat-bubble--user chat-step chat-step--3">
-        Una fuga en el lavamanos
+        Perfecto, y déjale el mantenimiento programado.
       </p>
       <div class="chat-slot">
         <p class="chat-bubble chat-bubble--agent chat-step chat-step--4 justify-self-start">
-          Listo, asignamos al mejor técnico para ti.
+          Listo: plan "Olvídate de Recordar" activado. Le aviso antes de cada visita.
         </p>
         <div class="chat-typing chat-typing--2"><i></i><i></i><i></i></div>
       </div>
@@ -47,19 +47,19 @@ const services = ["Plomería", "Electricidad", "Muebles", "Pintura y más"];
             <path d="m5 13 4 4L19 7"></path>
           </svg>
         </span>
-        <span class="text-sm font-semibold">Personal técnico asignado</span>
+        <span class="text-sm font-semibold">Orden creada en CRM + FSM</span>
       </div>
     </div>
   </div>
 
   <ul class="mt-5 flex flex-wrap justify-center gap-2 sm:mt-6">
     {
-      services.map((service, index) => (
+      modules.map((module, index) => (
         <li
           class="float-pill rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white"
           style={`--delay: ${index * -1200}ms`}
         >
-          {service}
+          {module}
         </li>
       ))
     }

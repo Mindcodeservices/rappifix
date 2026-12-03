@@ -1,8 +1,13 @@
 ---
-import CallToAction from "./CallToAction.astro";
 import HeroChat from "./HeroChat.astro";
 import WhatsAppIcon from "./WhatsAppIcon.astro";
 import { waLink } from "../lib/whatsapp";
+
+const stats = [
+  { value: "24/7", label: "Captación por WhatsApp con IZA" },
+  { value: "+200", label: "Servicios técnicos para el hogar" },
+  { value: "CRM + FSM", label: "Plataforma incluida" },
+];
 ---
 
 <section id="home" class="relative overflow-clip">
@@ -10,27 +15,46 @@ import { waLink } from "../lib/whatsapp";
     class="mx-auto grid max-w-7xl items-center gap-12 px-6 pt-12 pb-20 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-8 lg:pt-20 lg:pb-28"
   >
     <div data-reveal>
+      <p class="eyebrow inline-flex rounded-full bg-action/10 px-3 py-1">
+        Outsourcing para tiendas del hogar y mueblerías
+      </p>
       <h1
-        class="text-5xl leading-[1.06] font-bold tracking-[-0.03em] text-balance text-navy sm:text-6xl lg:text-[4.25rem]"
+        class="mt-5 text-5xl leading-[1.06] font-bold tracking-[-0.03em] text-balance text-navy sm:text-6xl lg:text-[4rem]"
       >
-        <span class="text-action">Pide</span> +200 servicios para hacerte la vida
-        más fácil
+        Última milla, instalación y <span class="text-action">mantenimiento</span> para tu tienda
       </h1>
       <p class="mt-6 max-w-xl text-lg/8 text-pretty text-muted sm:text-xl/8">
-        La solución rápida y confiable para ayudarte con todas las tareas del
-        hogar.
+        Nos encargamos de la postventa de tu tienda: entregamos, instalamos y
+        damos mantenimiento con tu estándar de marca. Nuestra asistente
+        <strong class="font-semibold text-navy">IZA</strong> coordina cada orden por
+        WhatsApp y la sincroniza con nuestro CRM y FSM.
       </p>
-      <a
-        href={waLink("Hola quiero una cotización")}
-        target="_blank"
-        rel="noopener"
-        class="btn-primary mt-8 w-full sm:w-auto"
-      >
-        <WhatsAppIcon />
-        Pide un presupuesto
-      </a>
-      <p class="mt-9 mb-3 text-sm font-semibold text-muted">O dinos qué quieres hacer:</p>
-      <CallToAction />
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="#contacto" class="btn-primary">
+          Solicitar demo B2B
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a
+          href={waLink("Hola, quiero información de Contactiza para mi tienda")}
+          target="_blank"
+          rel="noopener"
+          class="btn-secondary"
+        >
+          <WhatsAppIcon />
+          Hablar con IZA
+        </a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6">
+        {
+          stats.map(({ value, label }) => (
+            <div>
+              <dt class="sr-only">{label}</dt>
+              <dd class="text-2xl font-bold tracking-tight text-navy">{value}</dd>
+              <dd class="mt-1 text-xs/5 text-muted sm:text-sm">{label}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
     <div data-reveal style="--delay: 150ms">
       <HeroChat />

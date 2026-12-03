@@ -1,0 +1,95 @@
+---
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import { waLink } from "../lib/whatsapp";
+
+const services = [
+  {
+    title: "Instalación en el hogar",
+    body: "TVs en pared, soportes, cerraduras digitales, luminarias, cortinas y electrodomésticos.",
+    message: "Hola, quiero un servicio de instalación en mi hogar",
+    icon: "M3 5h18v11H3zM8 20h8M12 16v4",
+  },
+  {
+    title: "Armado de muebles",
+    body: "Muebles empacados, closets, centros de entretenimiento y cocinas modulares.",
+    message: "Hola, quiero armar un mueble",
+    icon: "M4 4h16v16H4zM4 12h16M12 4v8M9 16h6",
+  },
+  {
+    title: "Aires acondicionados",
+    body: "Instalación de splits e inverter, limpieza profunda, recarga de gas y planes preventivos.",
+    message: "Hola, necesito servicio de aire acondicionado",
+    icon: "M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9 4l3 2 3-2M9 20l3-2 3 2",
+  },
+  {
+    title: "Electricidad",
+    body: "Tomacorrientes 110V/220V, breakers, iluminación LED y detección de cortos.",
+    message: "Hola, necesito un servicio de electricidad",
+    icon: "M13 2 4 14h7l-1 8 9-12h-7z",
+  },
+  {
+    title: "Plomería",
+    body: "Fugas, grifería, sanitarios, calentadores y conexiones para lavadoras y neveras.",
+    message: "Hola, necesito un servicio de plomería",
+    icon: "M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.5 6-11z",
+  },
+  {
+    title: "Pintura, remodelación y más",
+    body: "Pintura, gypsum, resanes, impermeabilización, cerrajería y más de 200 servicios.",
+    message: "Hola, quiero cotizar pintura o remodelación",
+    icon: "M4 4h13v6H4zM17 7h3v6h-8v3M10 16h4v5h-4z",
+  },
+];
+---
+
+<section id="hogar" class="bg-surface py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+      <div class="max-w-2xl">
+        <h2 class="eyebrow">¿Eres cliente particular?</h2>
+        <p class="section-title mt-3">Servicios para el hogar, +200 soluciones</p>
+        <p class="mt-5 text-lg/8 text-pretty text-muted">
+          Además de respaldar a tiendas y mueblerías, atendemos hogares
+          directamente con técnicos verificados y cotización por WhatsApp.
+        </p>
+      </div>
+      <a
+        href={waLink("Hola, quiero pedir un técnico para mi hogar")}
+        target="_blank"
+        rel="noopener"
+        class="btn-secondary shrink-0"
+      >
+        <WhatsAppIcon />
+        Pedir técnico por WhatsApp
+      </a>
+    </div>
+    <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        services.map(({ title, body, message, icon }, index) => (
+          <li data-reveal style={`--delay: ${(index % 3) * 60}ms`}>
+            <a
+              href={waLink(message)}
+              target="_blank"
+              rel="noopener"
+              class="group flex h-full gap-4 rounded-2xl border border-line bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-navy/40 hover:shadow-lg hover:shadow-navy/5"
+            >
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface text-action-dark">
+                <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={icon} />
+                </svg>
+              </span>
+              <span>
+                <span class="block font-bold">{title}</span>
+                <span class="mt-1 block text-sm/6 text-muted">{body}</span>
+                <span class="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-action-dark">
+                  Pedir por WhatsApp
+                  <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

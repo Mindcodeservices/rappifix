@@ -1,0 +1,138 @@
+---
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import { PHONE_DISPLAY, waLink } from "../lib/whatsapp";
+
+const benefits = [
+  "Última milla dedicada en paneles y camiones",
+  "Instalación certificada guante blanco con garantía",
+  "Mantenimiento programado “Olvídate de Recordar”",
+  "Plataforma IZA IA + CRM + FSM incluida",
+];
+
+const solutions = [
+  "Suite completa (última milla + instalación + mantenimiento)",
+  "Entrega de última milla",
+  "Instalación guante blanco",
+  "Mantenimiento programado",
+  "Plataforma IZA IA + CRM + FSM",
+];
+
+const field =
+  "mt-2 block w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-muted/70 focus:border-navy focus:outline-none";
+const label = "text-xs font-bold tracking-wide text-navy uppercase";
+---
+
+<section id="contacto" class="bg-surface px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+  <div
+    class="mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] border border-line bg-white lg:grid-cols-[0.9fr_1.1fr]"
+    data-reveal
+  >
+    <div class="relative isolate overflow-hidden bg-navy p-8 text-white sm:p-10">
+      <div class="absolute -top-32 -left-24 -z-10 size-96 rounded-full bg-action/35 blur-3xl"></div>
+      <p class="text-sm font-semibold text-coral">Contactiza B2B</p>
+      <h2 class="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+        Lleva la entrega, instalación y mantenimiento de tu tienda al siguiente nivel
+      </h2>
+      <p class="mt-5 text-base/7 text-white/80">
+        Agenda una demo para tiendas del hogar y mueblerías o pide una cotización
+        a nuestro equipo comercial.
+      </p>
+      <ul class="mt-8 space-y-3">
+        {
+          benefits.map((benefit) => (
+            <li class="flex gap-2.5 text-sm/6">
+              <svg class="mt-0.5 size-5 shrink-0 text-coral" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 13 4 4L19 7" />
+              </svg>
+              {benefit}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-10 border-t border-white/15 pt-6">
+        <p class="text-xs text-white/70">Línea directa empresarial y hogar</p>
+        <a
+          href={waLink("Hola, quiero hablar con el equipo comercial de Contactiza")}
+          target="_blank"
+          rel="noopener"
+          class="mt-3 inline-flex items-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-sm font-bold text-navy transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-white"
+        >
+          <WhatsAppIcon />
+          WhatsApp {PHONE_DISPLAY}
+        </a>
+      </div>
+    </div>
+
+    <form id="leadForm" class="p-8 sm:p-10" novalidate>
+      <p class="eyebrow">Solicitar demo B2B o cotización</p>
+      <h3 class="mt-2 text-2xl font-bold tracking-tight">Cuéntanos sobre tu operación</h3>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+        <label class="block">
+          <span class={label}>Tienda o empresa *</span>
+          <input class={field} name="empresa" required autocomplete="organization" placeholder="Ej. Mueblería Central" />
+        </label>
+        <label class="block">
+          <span class={label}>Nombre de contacto *</span>
+          <input class={field} name="nombre" required autocomplete="name" placeholder="Ej. Laura Gómez · Gerente de postventa" />
+        </label>
+        <label class="block">
+          <span class={label}>Cargo</span>
+          <input class={field} name="cargo" autocomplete="organization-title" placeholder="Ej. Operaciones" />
+        </label>
+        <label class="block">
+          <span class={label}>Solución de interés</span>
+          <select class={field} name="solucion">
+            {solutions.map((solution) => <option>{solution}</option>)}
+          </select>
+        </label>
+        <label class="block sm:col-span-2">
+          <span class={label}>Volumen mensual, categorías o sucursales</span>
+          <textarea
+            class={`${field} min-h-28 resize-y`}
+            name="detalle"
+            placeholder="Ej. Entregamos 180 muebles y 90 aires al mes en 3 sucursales y buscamos tercerizar la postventa."
+          ></textarea>
+        </label>
+      </div>
+      <p id="leadError" class="mt-4 hidden text-sm font-semibold text-action-dark" role="alert">
+        Completa el nombre de la tienda y el nombre de contacto.
+      </p>
+      <button type="submit" class="btn-primary mt-6 w-full sm:w-auto">
+        <WhatsAppIcon />
+        Enviar solicitud por WhatsApp
+      </button>
+      <p class="mt-3 text-xs text-muted">
+        Se abrirá WhatsApp con tu mensaje listo para enviar a nuestro equipo comercial.
+      </p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { waLink } from "../lib/whatsapp";
+
+  const form = document.getElementById("leadForm") as HTMLFormElement;
+  const error = document.getElementById("leadError")!;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const value = (key: string) => String(data.get(key) ?? "").trim();
+
+    if (!value("empresa") || !value("nombre")) {
+      error.classList.remove("hidden");
+      return;
+    }
+    error.classList.add("hidden");
+
+    const lines = [
+      "Hola, quiero solicitar una demo B2B de Contactiza.",
+      `Empresa: ${value("empresa")}`,
+      `Contacto: ${value("nombre")}${value("cargo") ? ` (${value("cargo")})` : ""}`,
+      `Solución de interés: ${value("solucion")}`,
+      value("detalle") && `Detalle: ${value("detalle")}`,
+    ].filter(Boolean);
+
+    window.open(waLink(lines.join("\n")), "_blank", "noopener");
+  });
+</script>

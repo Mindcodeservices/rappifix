@@ -1,0 +1,106 @@
+---
+import { waLink } from "../lib/whatsapp";
+
+const pillars = [
+  {
+    kicker: "Pilar 01 · Logística dedicada",
+    title: "Entrega de última milla",
+    body: "Llevamos el producto desde tu tienda o bodega hasta el hogar del cliente final, con trazabilidad en cada entrega.",
+    points: [
+      "Paneles y camiones para muebles y línea blanca",
+      "Confirmación de horario automática por IZA",
+      "Acta de entrega digital con foto y firma",
+    ],
+    module: "Módulo FSM: Transporte",
+    cta: "Cotizar última milla",
+    message: "Hola, quiero cotizar el servicio de última milla para mi tienda",
+    icon: "M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+  },
+  {
+    kicker: "Pilar 02 · Guante blanco",
+    title: "Instalación certificada en el hogar",
+    body: "Técnicos especializados por rubro —muebles, línea blanca, aires acondicionados, TVs y cerraduras— con garantía unificada para tu tienda.",
+    points: [
+      "Armado de salas, comedores, camas y modulares",
+      "Instalación de A/C, soportes de TV y cerraduras",
+      "Limpieza del área y garantía centralizada",
+    ],
+    module: "Módulo FSM: Órdenes y técnicos",
+    cta: "Cotizar instalación",
+    message: "Hola, quiero cotizar el servicio de instalación guante blanco para mi tienda",
+    icon: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z",
+  },
+  {
+    kicker: "Pilar 03 · “Olvídate de Recordar”",
+    title: "Mantenimiento programado",
+    body: "Planes preventivos recurrentes para equipos críticos de tus clientes: climatización, refrigeración y electrodomésticos.",
+    points: [
+      "Calendario recurrente por equipo",
+      "IZA contacta al cliente antes de cada visita",
+      "Hoja de vida por número de serie",
+    ],
+    module: "Módulo FSM: Activos y seguimiento",
+    cta: "Cotizar plan preventivo",
+    message: "Hola, quiero cotizar un plan de mantenimiento programado para los clientes de mi tienda",
+    icon: "M7 3v3M17 3v3M4 7h16v13H4zM9 14l2 2 4-4",
+  },
+];
+---
+
+<section id="soluciones" class="bg-surface py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="max-w-3xl" data-reveal>
+      <h2 class="eyebrow">Outsourcing retail B2B</h2>
+      <p class="section-title mt-3">
+        Tu postventa, operada por <span class="text-action">Contactiza</span>
+      </p>
+      <p class="mt-5 text-lg/8 text-pretty text-muted">
+        Convierte la logística y la postventa en una ventaja competitiva. Nos
+        encargamos de todo el trabajo en campo bajo los estándares de tu marca,
+        para que tu equipo se dedique a vender.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-5 lg:mt-14 lg:grid-cols-3">
+      {
+        pillars.map(({ kicker, title, body, points, module, cta, message, icon }, index) => (
+          <article
+            class="flex flex-col rounded-3xl border border-line bg-white p-7 sm:p-8"
+            data-reveal
+            style={`--delay: ${index * 80}ms`}
+          >
+            <span class="flex size-12 items-center justify-center rounded-2xl bg-action/10 text-action-dark">
+              <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d={icon} />
+              </svg>
+            </span>
+            <p class="mt-6 text-xs font-bold tracking-wide text-action-dark uppercase">{kicker}</p>
+            <h3 class="mt-2 text-2xl font-bold tracking-tight">{title}</h3>
+            <p class="mt-3 text-base/7 text-pretty text-muted">{body}</p>
+            <ul class="mt-5 mb-7 space-y-2.5">
+              {points.map((point) => (
+                <li class="flex gap-2.5 text-sm/6">
+                  <svg class="mt-0.5 size-5 shrink-0 text-action" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m5 13 4 4L19 7" />
+                  </svg>
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+              <span class="text-xs font-semibold text-muted">{module}</span>
+              <a
+                href={waLink(message)}
+                target="_blank"
+                rel="noopener"
+                class="group inline-flex items-center gap-1.5 text-sm font-bold text-action-dark"
+              >
+                {cta}
+                <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

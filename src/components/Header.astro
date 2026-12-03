@@ -3,11 +3,12 @@ import WhatsAppIcon from "./WhatsAppIcon.astro";
 import { waLink } from "../lib/whatsapp";
 
 const links = [
-  { href: "#service", label: "Servicios" },
-  { href: "#how", label: "¿Cómo funciona?" },
-  { href: "#social", label: "Sobre nosotros" },
+  { href: "#soluciones", label: "Soluciones B2B" },
+  { href: "#tecnologia", label: "Tecnología IZA" },
+  { href: "#how", label: "Cómo funciona" },
+  { href: "#hogar", label: "Hogar" },
 ];
-const quoteUrl = waLink("Hola quiero una cotizacion");
+const waUrl = waLink("Hola, quiero información de Contactiza para mi tienda");
 ---
 
 <header class="sticky top-0 z-40">
@@ -28,10 +29,18 @@ const quoteUrl = waLink("Hola quiero una cotizacion");
           ))
         }
       </div>
-      <a href={quoteUrl} target="_blank" rel="noopener" class="btn-primary hidden px-5 py-2.5 text-sm lg:inline-flex">
-        <WhatsAppIcon class="size-4" />
-        Pide un presupuesto
-      </a>
+      <div class="hidden items-center gap-2 lg:flex">
+        <a
+          href={waUrl}
+          target="_blank"
+          rel="noopener"
+          aria-label="WhatsApp"
+          class="flex size-10 items-center justify-center rounded-full border border-line text-navy transition-colors hover:border-navy"
+        >
+          <WhatsAppIcon class="size-5" />
+        </a>
+        <a href="#contacto" class="btn-primary px-5 py-2.5 text-sm">Solicitar demo B2B</a>
+      </div>
       <button
         type="button"
         id="menuOpen"
@@ -67,10 +76,13 @@ const quoteUrl = waLink("Hola quiero una cotizacion");
           ))
         }
       </div>
-      <a href={quoteUrl} target="_blank" rel="noopener" class="btn-primary mt-auto">
-        <WhatsAppIcon />
-        Pide un presupuesto
-      </a>
+      <div class="mt-auto flex flex-col gap-3">
+        <a href="#contacto" class="btn-primary">Solicitar demo B2B</a>
+        <a href={waUrl} target="_blank" rel="noopener" class="btn-secondary">
+          <WhatsAppIcon />
+          Escribir por WhatsApp
+        </a>
+      </div>
     </div>
   </dialog>
 </header>

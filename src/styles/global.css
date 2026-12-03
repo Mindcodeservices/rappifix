@@ -41,6 +41,10 @@
 		@apply inline-flex items-center justify-center gap-2 rounded-full bg-action px-6 py-3.5 text-base font-semibold text-white transition-colors duration-200 hover:bg-action-dark;
 	}
 
+	.btn-secondary {
+		@apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-3.5 text-base font-semibold text-navy transition-colors duration-200 hover:border-navy hover:bg-surface;
+	}
+
 	.eyebrow {
 		@apply text-sm font-semibold tracking-wide text-action-dark;
 	}
@@ -76,12 +80,6 @@
 
 	.chat-typing i {
 		@apply block size-1.5 rounded-full bg-muted;
-	}
-
-	/* Iconos: las piezas animadas giran y se escalan sobre su propio centro */
-	.service-icon * {
-		transform-box: fill-box;
-		transform-origin: center;
 	}
 }
 
@@ -130,13 +128,6 @@
 		animation: pulse-dot 2s ease-in-out infinite;
 	}
 
-	/* Iconos de servicio: solo se mueven mientras están en pantalla */
-	.is-looping .icon-drop { animation: icon-drop 2.2s ease-in infinite; }
-	.is-looping .icon-rays { animation: icon-rays 2.4s ease-in-out infinite; }
-	.is-looping .icon-glow { animation: icon-glow 2.4s ease-in-out infinite; }
-	.is-looping .icon-drawer { animation: icon-drawer 3s ease-in-out infinite; }
-	.is-looping .icon-roller { animation: icon-roller 2.6s ease-in-out infinite; }
-	.is-looping .icon-paint { animation: icon-paint 2.6s ease-in-out infinite; transform-origin: top; }
 
 	/* Línea de progreso de "Cómo funciona" */
 	.js .step-line {
@@ -167,9 +158,3 @@
 @keyframes typing-dot { 0%, 100% { transform: none; opacity: 0.45; } 50% { transform: translateY(-3px); opacity: 1; } }
 @keyframes float { 0%, 100% { transform: none; } 50% { transform: translateY(-5px); } }
 @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-@keyframes icon-drop { 0% { opacity: 0; transform: translateY(-5px) scale(0.6); } 25% { opacity: 1; transform: none; } 75% { opacity: 1; transform: translateY(7px); } 100% { opacity: 0; transform: translateY(11px); } }
-@keyframes icon-rays { 0%, 100% { opacity: 0.25; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.04); } }
-@keyframes icon-glow { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.55; } }
-@keyframes icon-drawer { 0%, 100% { transform: none; } 45%, 60% { transform: translateY(4px); } }
-@keyframes icon-roller { 0%, 100% { transform: none; } 50% { transform: translateX(5px); } }
-@keyframes icon-paint { 0%, 100% { transform: scaleY(0.45); } 50% { transform: none; } }
