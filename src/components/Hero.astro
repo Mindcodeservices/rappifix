@@ -14,19 +14,19 @@ const stats = [
   <div
     class="mx-auto grid max-w-7xl items-center gap-12 px-6 pt-12 pb-20 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-8 lg:pt-20 lg:pb-28"
   >
-    <div data-reveal>
+    <div class="min-w-0" data-reveal>
       <p class="eyebrow inline-flex rounded-full bg-action/10 px-3 py-1">
         Outsourcing para tiendas del hogar y mueblerías
       </p>
       <h1
-        class="mt-5 text-5xl leading-[1.06] font-bold tracking-[-0.03em] text-balance text-navy sm:text-6xl lg:text-[4rem]"
+        class="mt-5 text-[2.5rem] leading-[1.08] font-bold tracking-[-0.03em] text-balance text-navy min-[400px]:text-5xl sm:text-6xl lg:text-[4rem]"
       >
         Última milla, instalación y <span class="text-action">mantenimiento</span> para tu tienda
       </h1>
       <p class="mt-6 max-w-xl text-lg/8 text-pretty text-muted sm:text-xl/8">
         Nos encargamos de la postventa de tu tienda: entregamos, instalamos y
-        damos mantenimiento con tu estándar de marca. Nuestra asistente
-        <strong class="font-semibold text-navy">IZA</strong> coordina cada orden por
+        damos mantenimiento con tu estándar de marca. Nuestra
+        asistente <strong class="font-semibold text-navy">IZA</strong> coordina cada orden por
         WhatsApp y la sincroniza con nuestro CRM y FSM.
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -44,19 +44,19 @@ const stats = [
           Hablar con IZA
         </a>
       </div>
-      <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6">
+      <dl class="mt-10 grid grid-cols-3 gap-3 border-t sm:gap-4 border-line pt-6">
         {
           stats.map(({ value, label }) => (
             <div>
               <dt class="sr-only">{label}</dt>
-              <dd class="text-2xl font-bold tracking-tight text-navy">{value}</dd>
+              <dd class="text-lg font-bold tracking-tight text-navy min-[400px]:text-xl sm:text-2xl">{value}</dd>
               <dd class="mt-1 text-xs/5 text-muted sm:text-sm">{label}</dd>
             </div>
           ))
         }
       </dl>
     </div>
-    <div data-reveal style="--delay: 150ms">
+    <div class="min-w-0" data-reveal style="--delay: 150ms">
       <HeroChat />
     </div>
   </div>

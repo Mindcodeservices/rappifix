@@ -20,6 +20,8 @@
 @layer base {
 	body {
 		@apply bg-white text-navy antialiased;
+		/* Red de seguridad: ningún adorno (blobs, sombras) debe abrir scroll lateral en el móvil */
+		overflow-x: clip;
 	}
 
 	:focus-visible {
@@ -81,6 +83,20 @@
 	.chat-typing i {
 		@apply block size-1.5 rounded-full bg-muted;
 	}
+
+	/* Panel IZA: mismo degradado de marca que usa la app */
+	.brand-mark,
+	.kpi-accent {
+		background-image: linear-gradient(to right top, #e52705, #ec6f59);
+	}
+
+	.no-scrollbar {
+		scrollbar-width: none;
+	}
+
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -126,6 +142,18 @@
 
 	.status-dot {
 		animation: pulse-dot 2s ease-in-out infinite;
+	}
+
+	/* Barras del gráfico del panel: crecen al entrar en pantalla */
+	.js .bar-grow {
+		transform: scaleY(0);
+		transform-origin: bottom;
+		transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+		transition-delay: calc(300ms + var(--delay, 0ms));
+	}
+
+	.js .is-in .bar-grow {
+		transform: none;
 	}
 
 
